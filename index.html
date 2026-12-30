@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portal Strategi &amp; Prioritas ATS — Kabupaten Bogor</title>
+<title>Portal Strategi &amp; Prioritas ATS Kabupaten Bogor</title>
 <style>
   :root {
     --bg: #eef2f7;
@@ -96,56 +96,125 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Header */
-  .topbar { position: sticky; top: 0; z-index: 50; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-sm); }
-  .topbar-inner { max-width: 1340px; margin: 0 auto; padding: 12px 22px 0; }
-  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 10px; }
-  .brand { display: flex; align-items: center; gap: 13px; }
-  .logo {
-    width: 44px; height: 44px; border-radius: 12px;
-    background: linear-gradient(135deg, #1e1b4b, #4338ca 58%, #0284c7);
-    color: #fff; font-weight: 800; font-size: 14px; display: grid; place-items: center; flex-shrink: 0;
-    box-shadow: 0 6px 14px rgba(67,56,202,.28);
+  /* Header Modern + Glassmorphism + Top Laser Accent */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .88);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 6px 24px rgba(15, 23, 42, .05);
   }
-  .brand h1 { margin: 0; font-size: 18px; letter-spacing: -.02em; line-height: 1.2; font-weight: 800; }
-  .brand .meta { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+  [data-theme="dark"] .topbar {
+    background: rgba(15, 23, 42, .86);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .42);
+  }
+  .topbar::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4, #10b981, #8b5cf6, #4f46e5);
+    background-size: 260% 100%;
+    animation: laserRun 5s linear infinite;
+  }
+  .topbar-inner { max-width: 1340px; margin: 0 auto; padding: 14px 22px 0; }
+  .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 12px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px;
+    display: grid; place-items: center; flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(67, 56, 202, .28), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease;
+    overflow: hidden;
+  }
+  .brand:hover .logo { transform: translateY(-1px) scale(1.05); box-shadow: 0 12px 26px rgba(6, 182, 212, .32); }
+  .brand h1 {
+    margin: 0; font-size: 19px; letter-spacing: -.025em; line-height: 1.22; font-weight: 850;
+    background: linear-gradient(100deg, #1e1b4b 0%, #3730a3 55%, #0284c7 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  [data-theme="dark"] .brand h1 {
+    background: linear-gradient(100deg, #f8fafc 0%, #a5b4fc 55%, #38bdf8 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .brand-kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--primary); margin-bottom: 2px;
+  }
+  .brand-kicker-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: linear-gradient(135deg, #06b6d4, #4f46e5);
+    box-shadow: 0 0 8px rgba(6, 182, 212, .7);
+  }
   .hidden-admin { display: none !important; }
   .hidden { display: none !important; }
 
-  .nav-tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  /* Nav Tabs dengan Efek Laser Berjalan */
+  .nav-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 0 2px; }
   .nav-tabs::-webkit-scrollbar { display: none; }
   .nav-tab {
+    position: relative; overflow: hidden;
     border: none; background: transparent; color: var(--subtle);
-    font-size: 13px; font-weight: 650; padding: 10px 15px; cursor: pointer;
-    border-bottom: 2.5px solid transparent; white-space: nowrap;
-    border-radius: 8px 8px 0 0; transition: all .15s;
+    font-size: 13px; font-weight: 700; padding: 11px 16px 12px; cursor: pointer;
+    white-space: nowrap; border-radius: 10px 10px 0 0;
+    transition: color .2s ease, background .2s ease;
+  }
+  .nav-tab::after {
+    content: ""; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4, #8b5cf6, #10b981, #4f46e5);
+    background-size: 260% 100%;
+    opacity: 0; transform: scaleX(.35);
+    transition: opacity .22s ease, transform .28s cubic-bezier(.22,1,.36,1);
+  }
+  .nav-tab::before {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 42%; left: -50%;
+    background: linear-gradient(110deg, transparent 0%, rgba(56, 189, 248, .18) 50%, transparent 100%);
+    pointer-events: none; opacity: 0;
   }
   .nav-tab:hover { color: var(--text); background: var(--surface-2); }
-  .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--primary-soft); }
+  .nav-tab:hover::after { opacity: .65; transform: scaleX(.92); animation: laserRun 2.2s linear infinite; }
+  .nav-tab.active { color: var(--primary); background: var(--primary-soft); }
+  .nav-tab.active::after {
+    opacity: 1; transform: scaleX(1);
+    box-shadow: 0 0 10px rgba(6, 182, 212, .6), 0 0 4px rgba(79, 70, 229, .55);
+    animation: laserRun 2.1s linear infinite;
+  }
+  .nav-tab.active::before {
+    opacity: 1;
+    animation: laserSweep 3.2s ease-in-out infinite;
+  }
+  @keyframes laserRun {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 260% 50%; }
+  }
+  @keyframes laserSweep {
+    0%, 55% { left: -55%; opacity: 0; }
+    65% { opacity: 1; }
+    92%, 100% { left: 118%; opacity: 0; }
+  }
 
   main { max-width: 1340px; margin: 0 auto; padding: 20px 22px 60px; }
   .panel { display: none; animation: fadeIn .2s ease; }
   .panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* Hero — proporsional, seimbang & ringkas untuk 3 metrik utama */
+  /* Hero — ringkas & proporsional dengan kartu di bawahnya */
   .hero {
-    max-width: 780px; margin: 0 auto;
+    max-width: 580px; margin: 0 auto;
     background: linear-gradient(125deg, #1e1b4b 0%, #312e81 48%, #3730a3 76%, #0284c7 100%);
-    color: #fff; border-radius: 20px; padding: 20px 26px;
-    box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    color: #fff; border-radius: 16px; padding: 14px 20px;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
   }
   .hero::after {
-    content: ""; position: absolute; right: -60px; top: -60px; width: 280px; height: 280px;
-    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.16), transparent 70%); pointer-events: none;
+    content: ""; position: absolute; right: -50px; top: -50px; width: 200px; height: 200px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.15), transparent 70%); pointer-events: none;
   }
   .hero-verval-box { position: relative; z-index: 1; }
-  .hero-verval-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 14px; }
-  @media (max-width: 600px) { .hero-verval-nums { gap: 10px; } .hv-val { font-size: 22px; } }
-  .hv-label { font-size: 11px; color: rgba(255,255,255,.78); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-  .hv-val { font-size: 30px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; margin-top: 3px; letter-spacing: -.02em; }
-  .hv-sub { font-size: 12px; color: rgba(255,255,255,.86); margin-top: 2px; }
-  .hv-track { height: 11px; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; display: flex; }
+  .hero-verval-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+  @media (max-width: 600px) { .hero-verval-nums { gap: 8px; } .hv-val { font-size: 19px; } }
+  .hv-label { font-size: 10px; color: rgba(255,255,255,.78); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .hv-val { font-size: 24px; font-weight: 800; line-height: 1.12; font-variant-numeric: tabular-nums; margin-top: 2px; letter-spacing: -.02em; }
+  .hv-sub { font-size: 11px; color: rgba(255,255,255,.86); margin-top: 1px; }
+  .hv-track { height: 8px; border-radius: 999px; background: rgba(255,255,255,.22); overflow: hidden; display: flex; }
   .hv-done { background: linear-gradient(90deg, #10b981, #34d399); height: 100%; }
   .hv-todo { background: linear-gradient(90deg, #fb7185, #f43f5e); height: 100%; }
 
@@ -431,7 +500,7 @@
   .pop-in { animation: popIn .32s cubic-bezier(.22,1,.36,1); }
   @keyframes popIn { from { opacity: .45; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-  .stacked-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: background .12s; }
+  .stacked-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: default; padding: 4px 6px; border-radius: 8px; transition: background .12s; }
   .stacked-row:hover { background: var(--surface-2); }
   .stacked-label { width: 195px; font-size: 12.2px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex-shrink: 0; }
   .stacked-val { width: 58px; text-align: right; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
@@ -484,10 +553,30 @@
   <div class="topbar-inner">
     <div class="brand-row">
       <div class="brand">
-        <div class="logo">ATS</div>
+        <div class="logo" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoBg" x1="0" y1="0" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="52%" stop-color="#4f46e5"/>
+                <stop offset="100%" stop-color="#06b6d4"/>
+              </linearGradient>
+              <linearGradient id="logoGold" x1="16" y1="7" x2="30" y2="21" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+            <rect width="46" height="46" rx="14" fill="url(#logoBg)"/>
+            <circle cx="37" cy="9" r="11" fill="#38bdf8" fill-opacity=".22"/>
+            <path d="M23 19.5C19.6 17.6 15.2 17.4 11.5 18.6V33C15.2 31.8 19.6 32.1 23 34C26.4 32.1 30.8 31.8 34.5 33V18.6C30.8 17.4 26.4 17.6 23 19.5Z" fill="#ffffff" fill-opacity=".95"/>
+            <path d="M23 19.5V34" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M23 7.5L24.9 12.1L29.5 14L24.9 15.9L23 20.5L21.1 15.9L16.5 14L21.1 12.1L23 7.5Z" fill="url(#logoGold)"/>
+            <rect x="13" y="36.5" width="20" height="2.4" rx="1.2" fill="#6ee7b7" fill-opacity=".9"/>
+          </svg>
+        </div>
         <div>
-          <h1 id="portalTitle">Portal Strategi &amp; Prioritas ATS — Kab. Bogor</h1>
-          <div class="meta" id="portalMeta">Memuat data agregat...</div>
+          <div class="brand-kicker"><span class="brand-kicker-dot"></span>Bapperida Kabupaten Bogor</div>
+          <h1 id="portalTitle">Portal Strategi &amp; Prioritas ATS Kabupaten Bogor</h1>
         </div>
       </div>
       <div class="top-actions">
@@ -534,7 +623,6 @@
       <div class="card">
         <div class="card-title">
           <span>Peringkat Penyebab / Hasil Verval</span>
-          <span class="badge b-primary">Klik baris → Strategi Kecamatan</span>
         </div>
         <div class="card-sub">Langsung memakai nama hasil verval tanpa kode nomor; data kosong ditandai <strong>Belum Diverval</strong>.</div>
         <div id="chartVervalBar"></div>
@@ -726,8 +814,8 @@
 </main>
 
 <footer class="footer">
-  <span id="footerLeft">Data agregat tanpa identitas individu — siap digunakan untuk rapat kebijakan lintas OPD.</span>
-  <span id="footerMeta">-</span>
+  <span id="footerLeft">@ bapperida Kabupaten Bogor 2027</span>
+  <span id="footerMeta">Sumber dari data ATS 28 des 2026</span>
 </footer>
 
 <script>
@@ -737,10 +825,11 @@
    dan refresh browser. Jangan menghapus tanda koma (,) atau kutip (").
    ============================================================================ */
 const CONFIG_TEKS = {
-  judulPortal: "Portal Strategi & Prioritas ATS",
+  judulPortal: "Portal Strategi & Prioritas ATS Kabupaten Bogor",
   subJudulPilar: "Arah Strategi Utama Penanganan ATS (6 Pilar Terpadu)",
   deskripsiPilar: "Menggabungkan temuan utama data agregat langsung ke dalam arah kebijakan & strategi lintas dinas.",
-  catatanFooter: "Data agregat tanpa identitas individu — siap digunakan untuk rapat kebijakan lintas OPD.",
+  catatanFooter: "@ bapperida Kabupaten Bogor 2027",
+  sumberFooter: "Sumber dari data ATS 28 des 2026",
 
   // Teks indikator output per klaster OPD (Tab 3)
   outputOpd: {
@@ -960,12 +1049,11 @@ const DEFAULT_AGGREGATE = {"metadata":{"tool_version":"1.0.0","opd_mapping_versi
 
   function renderHeader() {
     const m = DATA.metadata;
-    $("portalTitle").textContent = `${CONFIG_TEKS.judulPortal} — ${m.home_kabupaten || "Wilayah"}`;
-    $("portalMeta").textContent = `Usia per ${m.reference_date} • ${fmt(m.total_rows)} ATS • ${m.total_kecamatan} Kecamatan • ${m.total_desa} Desa/Kelurahan`;
+    $("portalTitle").textContent = CONFIG_TEKS.judulPortal;
     $("pilarSectionTitle").textContent = CONFIG_TEKS.subJudulPilar;
     $("pilarSectionSub").textContent = CONFIG_TEKS.deskripsiPilar;
     $("footerLeft").textContent = CONFIG_TEKS.catatanFooter;
-    $("footerMeta").textContent = `${m.home_kabupaten || ""} • Data acuan usia ${m.reference_date}`;
+    $("footerMeta").textContent = CONFIG_TEKS.sumberFooter;
     $("usiaCutSubtitle").textContent = `Distribusi usia per ${m.reference_date} — usia 6 tahun dipisahkan dari wajib belajar 7–12 tahun.`;
   }
 
@@ -1019,11 +1107,10 @@ const DEFAULT_AGGREGATE = {"metadata":{"tool_version":"1.0.0","opd_mapping_versi
       return `<div style="margin-bottom:13px;"><div style="display:flex;justify-content:space-between;font-size:12.4px;margin-bottom:4px;gap:8px;flex-wrap:wrap;"><strong>Usia ${esc(a.group)} tahun</strong><span><strong>${fmt(a.count)}</strong> (${a.pct}%) — BPB ${fmt(row.BPB||0)} · LTM ${fmt(row.LTM||0)} · DO ${fmt(row.DO||0)}</span></div><div style="display:flex;height:24px;border-radius:7px;overflow:hidden;background:var(--surface-3);"><div style="width:${((row.BPB||0)/maxAg)*100}%;background:${COLORS.BPB}"></div><div style="width:${((row.LTM||0)/maxAg)*100}%;background:${COLORS.LTM}"></div><div style="width:${((row.DO||0)/maxAg)*100}%;background:${COLORS.DO}"></div></div></div>`;
     }).join("");
 
-    // Verval bar
+    // Verval bar (informasi murni tanpa tautan klik)
     const vSorted = DATA.summary.verval.slice().sort((a,b) => b.count - a.count);
     const maxV = Math.max(1, vSorted[0]?.count || 1);
-    $("chartVervalBar").innerHTML = vSorted.map((v) => `<div class="stacked-row" data-jump-opd="1" title="${esc(vLabel(v.id))} — OPD: ${esc(v.opd_lead)}"><div class="stacked-label">${esc(vShort(v.id))}</div><div class="bar-track" style="height:14px;"><div class="bar-fill" style="width:${(v.count/maxV)*100}%;background:${VERVAL_COLORS[v.id]||"#4f46e5"}"></div></div><div class="stacked-val">${fmt(v.count)}</div><div style="width:45px;text-align:right;font-size:11.5px;color:var(--subtle);flex-shrink:0;">${v.pct.toFixed(1)}%</div></div>`).join("");
-    $("chartVervalBar").querySelectorAll("[data-jump-opd]").forEach((el) => el.addEventListener("click", () => switchTab("p-opd")));
+    $("chartVervalBar").innerHTML = vSorted.map((v) => `<div class="stacked-row" title="${esc(vLabel(v.id))}"><div class="stacked-label">${esc(vShort(v.id))}</div><div class="bar-track" style="height:14px;"><div class="bar-fill" style="width:${(v.count/maxV)*100}%;background:${VERVAL_COLORS[v.id]||"#4f46e5"}"></div></div><div class="stacked-val">${fmt(v.count)}</div><div style="width:45px;text-align:right;font-size:11.5px;color:var(--subtle);flex-shrink:0;">${v.pct.toFixed(1)}%</div></div>`).join("");
 
     // Usia Tunggal — modern SVG with gradients & subtle gridlines
     const ut = DATA.summary.usia_tunggal, maxU = Math.max(1, ...ut.map((u) => u.count));
