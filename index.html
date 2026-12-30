@@ -622,9 +622,9 @@
     <div class="grid-2 section-gap">
       <div class="card">
         <div class="card-title">
-          <span>Peringkat Penyebab / Hasil Verval</span>
+          <span>Hasil Verifikasi dan Validasi</span>
         </div>
-        <div class="card-sub">Langsung memakai nama hasil verval tanpa kode nomor; data kosong ditandai <strong>Belum Diverval</strong>.</div>
+        <div class="card-sub">Urutan Hasil Verval </div>
         <div id="chartVervalBar"></div>
       </div>
       <div class="card">
@@ -814,8 +814,8 @@
 </main>
 
 <footer class="footer">
-  <span id="footerLeft">@ bapperida Kabupaten Bogor 2027</span>
-  <span id="footerMeta">Sumber dari data ATS 28 des 2026</span>
+  <span id="footerLeft">@Bapperida Kabupaten Bogor 2027</span>
+  <span id="footerMeta">Sumber data ATS: 28 Desember 2026</span>
 </footer>
 
 <script>
@@ -1534,7 +1534,7 @@ const DEFAULT_AGGREGATE = {"metadata":{"tool_version":"1.0.0","opd_mapping_versi
 
     $("usia6Banner").innerHTML = tot6 > 0 ? `
       <div class="insight-card rose" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
-        <div style="flex:1;min-width:240px;"><span class="badge b-urgent" style="margin-bottom:4px;">Usia 6 Tahun (Terpisah dari 7–12 thn)</span><h4 style="margin:2px 0;font-size:13.5px;">Transisi PAUD / TK / RA → Kelas 1 SD/MI Formal</h4><p style="font-size:12px;margin:2px 0 0;color:var(--muted);"><strong>${fmt(bpb6)} belum pernah bersekolah</strong> — prioritas <strong>daftar SD/MI formal</strong>: ${fmt(v6["1"]||0)} satpen non-NPSN, ${fmt(v6["12"]||0)} butuh pemadanan Dukcapil, ${fmt(v6["11"]||0)} tidak mau sekolah, ${fmt(v6["10"]||0)} terkendala biaya, dan ${fmt(v6["NULL"]||0)} belum diverval.</p></div>
+        <div style="flex:1;min-width:240px;"><span class="badge b-urgent" style="margin-bottom:4px;">Usia 6 Tahun</span><h4 style="margin:2px 0;font-size:13.5px;">Transisi PAUD / TK / RA → Kelas 1 SD/MI Formal</h4><p style="font-size:12px;margin:2px 0 0;color:var(--muted);"><strong>${fmt(bpb6)} belum pernah bersekolah</strong> — prioritas <strong>daftar SD/MI formal</strong>: ${fmt(v6["1"]||0)} satpen non-NPSN, ${fmt(v6["12"]||0)} butuh pemadanan Dukcapil, ${fmt(v6["11"]||0)} tidak mau sekolah, ${fmt(v6["10"]||0)} terkendala biaya, dan ${fmt(v6["NULL"]||0)} belum diverval.</p></div>
         <div style="text-align:right;flex-shrink:0;"><div style="font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;">${fmt(tot6)}</div><div style="font-size:11px;color:var(--subtle);">${pct(tot6, DATA.metadata.total_rows)}% total ATS</div></div>
       </div>
     ` : "";
